@@ -46,7 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   google_site_verification: '',
   logo_path: '',
   favicon_path: '',
-  theme_color: '#0E7C66',
+  theme_color: '#0B8580',
   home_hero_image: '',
   blog_layout: {},
   telegram_chat_id: '',
