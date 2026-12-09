@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import SiteSections from '../components/SiteSections.astro';
 import HrmShowcase from '../components/HrmShowcase.astro';
 import Faq from '../components/Faq.astro';
+import WhyVacant from '../components/WhyVacant.astro';
 import { getSections } from '../lib/sections';
 
 const sections = await getSections('hrm-saas');
@@ -37,7 +38,7 @@ const jsonld = [{
   jsonld={jsonld}
 >
 <main id="main">
-{sections.length > 0 ? <><SiteSections sections={sections} crumb="برنامج HRM" /><HrmShowcase /><Faq /></> : (
+{sections.length > 0 ? <><SiteSections sections={sections} crumb="برنامج HRM" /><HrmShowcase /><WhyVacant /><Faq /></> : (
 <>
 
 <div class="wrap">
@@ -82,6 +83,8 @@ const jsonld = [{
     </div>
   </div>
 </section>
+
+<WhyVacant />
 
 <Faq />
 

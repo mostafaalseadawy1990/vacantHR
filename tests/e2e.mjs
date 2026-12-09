@@ -73,6 +73,7 @@ S('public: pricing, solutions, glossary and FAQ pages', async ({ req }) => {
   eq((await get(req, '/solutions/no-such-sector')).status, 404, 'unknown sector 404');
   const pr = await get(req, '/pricing'); includes(pr.text, 'FAQPage', 'pricing FAQ JSON-LD'); includes(pr.text, 'SoftwareApplication', 'pricing offers JSON-LD');
   includes((await get(req, '/hrm-saas')).text, 'FAQPage', 'hrm FAQ JSON-LD');
+  includes((await get(req, '/hrm-saas')).text, 'ليه Vacant HR', 'why-vacant section');
   includes((await get(req, '/glossary')).text, 'الأجر التأميني', 'glossary term');
   const sm = (await get(req, '/sitemap.xml')).text;
   for (const u of ['/pricing', '/solutions/factories', '/glossary']) includes(sm, u, `sitemap ${u}`);
