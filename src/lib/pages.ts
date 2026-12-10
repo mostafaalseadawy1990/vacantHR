@@ -13,7 +13,9 @@ export const RESERVED_SLUGS = new Set([
 ]);
 
 export async function getPublishedPage(slug: string): Promise<Page | null> {
-  const { data } = await anonClient()
-    .from('pages').select('*').eq('slug', slug).eq('status', 'published').maybeSingle();
-  return (data as Page) ?? null;
+  try {
+    const { data } = await anonClient()
+      .from('pages').select('*').eq('slug', slug).eq('status', 'published').maybeSingle();
+    return (data as Page) ?? null;
+  } catch { return null; } // DB unreachable/not configured (e.g. previews): behave like "no such page" → 404
 }

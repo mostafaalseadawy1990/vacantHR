@@ -1,4 +1,4 @@
-# متغيرات البيئة على Cloudflare Pages
+# متغيرات البيئة على Cloudflare (Pages أو Workers)
 
 تُضاف من: Workers & Pages → vacanthr → Settings → Variables and secrets (Production)، ثم إعادة النشر.
 
