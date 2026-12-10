@@ -77,6 +77,7 @@ S('public: pricing, solutions, glossary and FAQ pages', async ({ req }) => {
   includes((await get(req, '/glossary')).text, 'الأجر التأميني', 'glossary term');
   const sm = (await get(req, '/sitemap.xml')).text;
   for (const u of ['/pricing', '/solutions/factories', '/glossary']) includes(sm, u, `sitemap ${u}`);
+  includes(sm, '/blog/night-shifts-and-payroll', 'sitemap lists bundled articles');
 });
 
 S('public: canonical host + charset header', async ({ req }) => {

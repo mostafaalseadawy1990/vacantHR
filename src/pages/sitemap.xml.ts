@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { anonClient } from '../lib/supabase';
 import { getJdTemplates } from '../lib/jd';
+import { defaultPosts } from '../lib/settings';
 
 export const prerender = false;
 
@@ -52,6 +53,11 @@ export const GET: APIRoute = async () => {
   }
   for (const p of posts ?? []) {
     urls.push(`<url><loc>${SITE}/blog/${p.slug}</loc>${lastmod(p.updated_at)}<changefreq>monthly</changefreq></url>`);
+  }
+  // Bundled articles are served as a fallback (src/data/blog-posts.ts) — list the ones not already in the database.
+  const inDb = new Set((posts ?? []).map((p) => p.slug));
+  for (const p of defaultPosts()) {
+    if (!inDb.has(p.slug)) urls.push(`<url><loc>${SITE}/blog/${p.slug}</loc>${lastmod(p.updated_at)}<changefreq>monthly</changefreq></url>`);
   }
 
   let jd: Array<{ slug: string }> = [];
