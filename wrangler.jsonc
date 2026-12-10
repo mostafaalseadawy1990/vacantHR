@@ -1,0 +1,6 @@
+{
+  // Merged by @astrojs/cloudflare into dist/server/wrangler.json at build time.
+  // Secrets/variables (RESEND_API_KEY, TELEGRAM_*, META_*, …) are set in the dashboard, see docs/cloudflare-workers-migration.md
+  "name": "vacanthr-site",
+  "kv_namespaces": [{ "binding": "SESSION" }]
+}
