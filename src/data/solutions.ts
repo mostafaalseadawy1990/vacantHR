@@ -39,7 +39,7 @@ export const SOLUTIONS: Solution[] = [
       { q: 'إزاي نمنع تراكم الوقت الإضافي؟', a: 'الوقت الإضافي بيحتاج طلب واعتماد من المسؤول، وتقدر تتابعه بتقارير تبيّن مين اشتغل كام ساعة إضافي.' },
       { q: 'هل يرى مشرف الخط بيانات باقي الخطوط؟', a: 'لأ. الصلاحيات بتتحدد بالدور، فالمشرف يشوف فريقه بس.' },
     ],
-    posts: ['night-shifts-and-payroll', 'overtime-limits-policy', 'attendance-errors-cost-companies'],
+    posts: ['shift-rosters-scheduling-guide', 'night-shifts-and-payroll', 'overtime-limits-policy', 'attendance-errors-cost-companies'],
   },
   {
     slug: 'retail', name: 'التجزئة والفروع', short: 'فروع متعددة، ورديات، ومتابعة موحدة',
@@ -67,7 +67,7 @@ export const SOLUTIONS: Solution[] = [
       { q: 'مدير الفرع يقدر يوافق على إجازات فريقه؟', a: 'أيوه. سلسلة الموافقات بتخلي مدير الفرع يوافق أولًا، وبعدين الموارد البشرية لو لازم.' },
       { q: 'إزاي نحسب حوافز المبيعات؟', a: 'بتضيفها كبنود على مسيرة الرواتب الشهرية، وبتتراجع قبل الاعتماد.' },
     ],
-    posts: ['reduce-employee-turnover', 'employee-self-service-benefits', 'leave-balances-accrual-carryover'],
+    posts: ['reduce-employee-turnover', 'sales-commission-plans-design', 'leave-balances-accrual-carryover'],
   },
   {
     slug: 'hospitals', name: 'المستشفيات والمراكز الطبية', short: 'ورديات تمريض وأطباء، وتغطية على مدار الساعة',
@@ -95,7 +95,7 @@ export const SOLUTIONS: Solution[] = [
       { q: 'نقدر نتابع تجديد التراخيص والشهادات؟', a: 'بتقدر ترفع المستندات في ملف الموظف وتعمل تقارير بالناقص منها.' },
       { q: 'هل بيانات الموظفين آمنة؟', a: 'الصلاحيات بتتحدد بالدور وعلى مستوى الشاشة، وكل عملية بتتسجل في سجل نشاط.' },
     ],
-    posts: ['night-shifts-and-payroll', 'monthly-payroll-checklist', 'leave-policy-design'],
+    posts: ['shift-rosters-scheduling-guide', 'night-shifts-and-payroll', 'monthly-payroll-checklist'],
   },
   {
     slug: 'contracting', name: 'المقاولات والمشروعات', short: 'مواقع متعددة وفرق بتتغير حسب المشروع',
@@ -123,7 +123,7 @@ export const SOLUTIONS: Solution[] = [
       { q: 'السلف والأقساط بتتخصم إزاي؟', a: 'بتسجّل السلفة وعدد الأقساط، وبتتخصم تلقائيًا من المسيرات التالية.' },
       { q: 'نقدر نستخدم النظام لو الموظفين ما معاهمش موبايل ذكي؟', a: 'أيوه. الحضور ممكن يتسجل ببصمة والموارد البشرية تدير الباقي من لوحتها.' },
     ],
-    posts: ['monthly-payroll-checklist', 'egypt-social-insurance-basics', 'employee-exit-and-clearance'],
+    posts: ['salary-advances-policy', 'monthly-payroll-checklist', 'egypt-social-insurance-basics'],
   },
 ];
 
