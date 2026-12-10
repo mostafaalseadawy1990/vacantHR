@@ -20,6 +20,9 @@ export function capiEnv(ctx?: Ctx) {
 
 export const newEventId = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
+/** Event ids come back through the URL (?eid=) and end up inside an inline script: accept only what newEventId() can produce. */
+export const safeEventId = (v: unknown): string | null => (typeof v === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(v) ? v : null);
+
 async function sha256(v: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
