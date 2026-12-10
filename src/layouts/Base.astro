@@ -36,7 +36,7 @@ const canonical = new URL(path, site).href;
 const ogImageAbs = new URL(ogImage, site).href;
 
 // Bump when style.css / script.js change — busts any stale CDN/browser cache.
-const ASSET_VER = '20261127a';
+const ASSET_VER = '20261209a';
 
 const settings = await getSettings();
 
@@ -56,7 +56,7 @@ try {
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex" />}
-<meta name="theme-color" content={settings.theme_color || '#0E7C66'} />
+<meta name="theme-color" content={settings.theme_color || '#0B8580'} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vacant HR" />
 <meta property="og:locale" content="ar_AR" />
@@ -75,9 +75,9 @@ try {
 {settings.google_site_verification && <meta name="google-site-verification" content={settings.google_site_verification} />}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" /></noscript>
 {preloadImage && <link rel="preload" as="image" href={preloadImage} media="(min-width:721px)" fetchpriority="high" />}
 <link rel="stylesheet" href={`/style.css?v=${ASSET_VER}`} />
 {jsonld.map((block) => (

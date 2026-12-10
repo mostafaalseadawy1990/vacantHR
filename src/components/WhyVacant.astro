@@ -1,0 +1,27 @@
+---
+// "Why Vacant HR": differentiators verified against the HRM product code (pay structures & job evaluation,
+// pay-equity report, HR budget, commission engine, government insurance form, AI assistant/reports with
+// company-side controls, full recruitment, approval chains with review & period locks, shifts + devices).
+const items = [
+  { title: 'هيكل أجور عادل مبني على تقييم الوظائف', body: 'قيّم الوظائف بعوامل ثابتة، وابنِ درجات ونطاقات رواتب، وقارنها بالسوق، وراجع تقرير عدالة الأجور (الخارجون عن النطاق وفجوات الأجور).' },
+  { title: 'ميزانية الموارد البشرية', body: 'خطة أعداد وتكلفة لكل وحدة ومسمى وشهر، وبعدها متابعة الصرف الفعلي مقابل الخطة.' },
+  { title: 'محرك عمولات مرن', body: 'خطط عمولات بشرائح ومقاييس وخصومات وقواعد دمج، تحتسب شهريًا وتعتمد قبل ما تدخل الراتب.' },
+  { title: 'ذكاء اصطناعي تتحكم فيه شركتك', body: 'تقارير تطلبها بالسؤال، ومساعد للموظف يجاوب عن رصيده وحضوره وقسيمته، ووكلاء استباقيين تقدر تشغّلهم بوضع تجريبي قبل التفعيل.' },
+  { title: 'مسيرة رواتب بمراجعة وإقفال', body: 'فحص قبل الصرف، وسلسلة اعتماد للمسيرة، وإقفال الفترات ليمنع التعديل بعد الاعتماد، مع سجل بكل تغيير.' },
+  { title: 'نموذج التأمينات الحكومي', body: 'إعداد نموذج التأمينات (استمارة 2) من بيانات الفترة، بدل ما تجمعه يدويًا آخر الشهر.' },
+  { title: 'من التوظيف للمخالصة في نظام واحد', body: 'فرز المتقدمين، ومقابلات بمعايير تقييم، وعروض عمل، وتهيئة الموظف الجديد، ثم ترقيات ومسارات وظيفية، وإخلاء طرف عند الانتهاء.' },
+  { title: 'ورديات وأجهزة بصمة وطلبات بموافقات', body: 'جداول ورديات وتبديل بينها، وربط أجهزة البصمة، وسلاسل اعتماد مرنة للإجازات والأذونات والسلف والوقت الإضافي.' },
+];
+---
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow-line">ليه Vacant HR</div>
+      <h2>أكتر من حضور وانصراف: نظام بيدير الأجور والتوظيف والتكلفة</h2>
+    </div>
+    <div class="feat-grid" style="grid-template-columns:repeat(2,1fr);">
+      {items.map((f) => <div class="feat-card"><h3>{f.title}</h3><p>{f.body}</p></div>)}
+    </div>
+    <p style="color:var(--muted);margin-top:16px;font-size:.9rem;">الوحدات المتاحة تختلف حسب الباقة. شوف <a href="/pricing" style="color:var(--accent);font-weight:500;">الأسعار</a> أو <a href="/contact" style="color:var(--accent);font-weight:500;">اطلب عرضًا تجريبيًا</a> لتعرف ما يناسب شركتك.</p>
+  </div>
+</section>
