@@ -56,6 +56,11 @@ S('public: core pages render and unknown routes 404', async ({ req }) => {
     const r = await get(req, p); eq(r.status, 200, `GET ${p}`);
   }
   eq((await get(req, '/no-such-page')).status, 404, '404 page');
+  { // ?eid= is echoed into an inline script by <Track>: hostile values must be dropped, valid ones kept
+    const bad = await get(req, '/thanks?eid=' + encodeURIComponent('</script><script>window.__x=1</script>'));
+    eq(bad.status, 200, 'thanks with hostile eid'); expect(!bad.text.includes('window.__x=1'), 'hostile eid is not echoed');
+    includes((await get(req, '/thanks?eid=abc-123_X')).text, 'abc-123_X', 'valid eid is kept');
+  }
   eq((await get(req, '/careers/draft-role')).status, 404, 'draft job hidden');
   eq((await get(req, '/careers/closed-role')).status, 404, 'closed job hidden');
   eq((await get(req, '/blog/draft-post')).status, 404, 'draft post hidden');

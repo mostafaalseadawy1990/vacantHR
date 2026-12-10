@@ -1,9 +1,12 @@
 ---
+import { safeEventId } from '../lib/capi';
 // Fires a conversion event (Meta Pixel `fbq` / GA `gtag`) on page load via window.vhTrack.
 // Deferred to DOMContentLoaded because vhTrack is defined by CookieConsent, which renders later in <body>.
 // `eventId` (when the server already sent the same event through the Conversions API) lets Meta deduplicate.
 interface Props { event: string; params?: Record<string, unknown>; eventId?: string | null }
-const { event, params = {}, eventId = null } = Astro.props;
+const { event, params = {}, eventId: rawEventId = null } = Astro.props;
+// eventId may originate from the query string — never inject an unvalidated value into the inline script.
+const eventId = safeEventId(rawEventId);
 ---
 <script is:inline define:vars={{ event, params, eventId }}>
   document.addEventListener('DOMContentLoaded', function () {
